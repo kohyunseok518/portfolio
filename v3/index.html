@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>고현석 | 백엔드 개발자 포트폴리오</title>
+  <meta name="description" content="사용자 445명이 쓴 대학 축제 소개팅 서비스를 설계, 배포, 운영한 백엔드 개발자 고현석의 포트폴리오">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="container">
+
+    <header class="profile">
+      <div class="profile-img">
+        <img src="../img/profile.jpg" alt="고현석 프로필 사진">
+      </div>
+      <div class="profile-info">
+        <h1>고현석 (KO HYUNSEOK)</h1>
+        <p><i class="fa-solid fa-envelope"></i><a href="mailto:7580750@naver.com">7580750@naver.com</a></p>
+        <p><i class="fa-brands fa-github"></i><a href="https://github.com/kohyunseok518">https://github.com/kohyunseok518</a></p>
+        <p><i class="fa-solid fa-file-lines"></i><a href="https://kohyunseok518.github.io/resume/">https://kohyunseok518.github.io/resume</a></p>
+      </div>
+    </header>
+
+    <hr>
+
+    <section class="about">
+      <h2>짧은 소개</h2>
+      <p>사용자 445명이 쓴 대학 축제 소개팅 서비스를 설계, 배포, 운영한 경험이 있는 백엔드 개발자 고현석입니다.</p>
+      <p><span class="highlight">부하, 동시성, 배포 안정성</span> 문제를 실제 트래픽에서 측정하고 재현해서 해결했고, <span class="highlight">RAG 기반 AI 서버</span>에서는 검색과 근거 품질을 지표로 재며 개선했습니다.</p>
+    </section>
+
+    <section class="stacks">
+      <h2>기술 스택</h2>
+      <div class="stack-container">
+        <div class="stack-row"><h3>Language</h3><p>Java, Python</p></div>
+        <div class="stack-row"><h3>Framework</h3><p>Spring Boot, Spring Data JPA, FastAPI</p></div>
+        <div class="stack-row"><h3>Database</h3><p>MySQL, Redis</p></div>
+        <div class="stack-row"><h3>AI</h3><p>LangChain, RAG(BM25, FAISS, pgvector)</p></div>
+        <div class="stack-row"><h3>Infra &amp; DevOps</h3><p>AWS(EC2, ALB, Auto Scaling, RDS, ElastiCache, S3, CloudWatch), GitHub Actions, Docker</p></div>
+      </div>
+    </section>
+
+    <section class="projects">
+      <h2>프로젝트</h2>
+
+      <div class="project-card" id="facecook">
+        <span class="project-date">2026.09 ~ 2026.10</span>
+        <h3 class="project-title">콕찔러보기 — 대학 축제 소개팅 서비스</h3>
+        <p class="project-subtitle">팀 프로젝트(4인) | 팀장, 백엔드와 인프라 | 축제 3일 실제 운영</p>
+        <div class="project-tags">
+          <span>Java 21</span><span>Spring Boot 3</span><span>JPA</span><span>MySQL</span><span>Redis</span><span>WebSocket(STOMP)</span><span>AWS</span><span>GitHub Actions</span>
+        </div>
+        <p class="repo-link"><i class="fa-brands fa-github"></i><a href="https://github.com/seoil-power-rangers">GitHub Organization</a></p>
+        <ul class="project-details">
+          <li><strong>실서비스 운영:</strong> 축제 3일 가입자 <span class="highlight">445명</span>, 매칭 463건, 채팅 6,156건</li>
+          <li><strong>부하 병목 제거:</strong> 쿼리별 DB 시간을 재서 탐색 목록 10초 캐시, <span class="highlight">p95 0.98초 → 0.07초</span> (900명 부하 테스트)</li>
+          <li><strong>동시성 제어:</strong> 한도 검사를 잠금 앞으로 옮겨 <span class="highlight">처리 한계 초당 40~50건 → 60~90건</span></li>
+          <li><strong>무중단 배포:</strong> 이미지 digest 고정 롤링 교체로 <span class="highlight">행사 중 5번 배포</span></li>
+          <li><strong>장애 대응:</strong> 첫날 웹 푸시 실패를 로그로 추적해 약 10시간 만에 수정, 회귀 테스트 추가</li>
+        </ul>
+        <a class="detail-btn" href="../projects/facecook.html">자세히 보기 <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="project-card" id="firstfolio">
+        <span class="project-date">2026.07 ~ 2026.08</span>
+        <h3 class="project-title">FirstFolio — 금융교육 서비스의 RAG 기반 AI 서버</h3>
+        <p class="project-subtitle">KB IT's Your Life 7기 팀 프로젝트(5인) | AI 서버 전담</p>
+        <div class="project-tags">
+          <span>Python</span><span>FastAPI</span><span>OpenAI API</span><span>LangChain</span><span>BM25(Kiwi)</span><span>FAISS</span><span>MySQL</span><span>S3</span>
+        </div>
+        <p class="repo-link"><i class="fa-brands fa-github"></i><a href="https://github.com/KB7-25-2/FirstFolio-AI">GitHub Repo</a></p>
+        <ul class="project-details">
+          <li><strong>청킹 개선:</strong> 근거가 제목 조각으로 잘리는 원인을 찾아 교과서 구조 기반 병합, <span class="highlight">쓸 수 있는 근거 60% → 91%</span></li>
+          <li><strong>과적합 검증:</strong> 지표를 올린 가중치 후보를 별도 질문 26개로 재검증, <span class="highlight">Hit@5 하락</span>을 확인해 채택하지 않음</li>
+          <li><strong>환각 차단:</strong> 검색된 청크의 문장만 고르는 <span class="highlight">응답 스키마</span>와 4단계 검증으로 근거 없는 인용 차단</li>
+          <li><strong>색인 정합성:</strong> MySQL 청크 수와 FAISS 벡터 수를 비교하는 검사로 <span class="highlight">색인 누락 재발 방지</span></li>
+        </ul>
+        <a class="detail-btn" href="../projects/firstfolio.html">자세히 보기 <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="project-card" id="sottaejap">
+        <span class="project-date">2026.09</span>
+        <h3 class="project-title">소때잡 — 소비 회고 서비스의 AI 챗봇 서버</h3>
+        <p class="project-subtitle">해커톤 팀 프로젝트(5인) | AI 서버 담당 | 2026 KB IT's Your Life 해커톤 장려상</p>
+        <div class="project-tags">
+          <span>Python</span><span>FastAPI</span><span>OpenAI API</span><span>PostgreSQL(pgvector)</span><span>BM25(Kiwi)</span>
+        </div>
+        <p class="repo-link"><i class="fa-brands fa-github"></i><a href="https://github.com/jittaejap/sottaejap-ai">GitHub Repo</a></p>
+        <ul class="project-details">
+          <li><strong>근거 없는 답 차단:</strong> 질문 29개의 점수 분포를 실측해 유사도 하한 적용, <span class="highlight">근거 없는 질문 11/14 차단</span></li>
+          <li><strong>하이브리드 검색:</strong> BM25와 벡터 검색(RRF), 이중 게이트로 막혔던 정답 질문 <span class="highlight">8개 모두 해결</span></li>
+          <li><strong>숫자 가드:</strong> 천, 만, 억 단위 표기를 환산해 근거와 대조, <span class="highlight">틀린 금융 한도 답변 차단</span></li>
+          <li><strong>실제 LLM 검증:</strong> 6가지 AI 작업을 반복 호출로 재현하고 고쳐, 반말 질문에 해요체 유지 <span class="highlight">0/11 → 13/14</span></li>
+        </ul>
+        <a class="detail-btn" href="../projects/sottaejap.html">자세히 보기 <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </section>
+
+    <section class="experience">
+      <h2>기타 경험</h2>
+      <ul class="project-details">
+        <li><strong>KB IT's Your Life 7기 수료</strong> (2026.03 ~ 2026.08)</li>
+        <li><strong>2026 KB IT's Your Life 해커톤</strong> (2026.09.08 ~ 2026.09.10)<p class="experience-desc">장려상 수상, 소때잡</p></li>
+        <li><strong>육군 병장 만기 전역</strong> (2022.08 ~ 2024.02)</li>
+      </ul>
+    </section>
+
+    <section class="additional-info">
+      <h2>학력 &amp; 자격 사항</h2>
+      <div class="details">
+        <div class="detail-group">
+          <h3>Certifications</h3>
+          <ul>
+            <li><strong>SQL 개발자 (SQLD)</strong><p class="education-info">한국데이터산업진흥원 | 2026.06.10</p></li>
+            <li><strong>정보처리산업기사</strong><p class="education-info">한국산업인력공단 | 2026.09.11</p></li>
+          </ul>
+        </div>
+        <div class="detail-group">
+          <h3>Education</h3>
+          <ul>
+            <li><strong>서일대학교</strong><p class="education-info">소프트웨어공학과 졸업(전문학사) | 2021.03 ~ 2026.02</p></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>© 2026 고현석</footer>
+  </div>
+</body>
+</html>

@@ -50,7 +50,7 @@
       <div class="project-card" id="facecook">
         <span class="project-date">2026.09 ~ 2026.10</span>
         <h3 class="project-title">콕찔러보기 — 대학 축제 소개팅 서비스</h3>
-        <p class="project-subtitle">팀 프로젝트(4인) | 팀장, 백엔드와 인프라 | 축제 3일 실제 운영</p>
+        <p class="project-subtitle">팀 프로젝트(4인) | 팀장, 백엔드와 인프라, 프론트 API 연동 | 축제 3일 실제 운영</p>
         <div class="project-tags">
           <span>Java 21</span><span>Spring Boot 3</span><span>JPA</span><span>MySQL</span><span>Redis</span><span>WebSocket(STOMP)</span><span>AWS</span><span>GitHub Actions</span>
         </div>
@@ -58,9 +58,10 @@
         <ul class="project-details">
           <li><strong>실서비스 운영:</strong> 축제 3일 가입자 <span class="highlight">445명</span>, 매칭 463건, 채팅 6,156건</li>
           <li><strong>부하 병목 제거:</strong> 쿼리별 DB 시간을 재서 탐색 목록 10초 캐시, <span class="highlight">p95 0.98초 → 0.07초</span> (900명 부하 테스트)</li>
-          <li><strong>동시성 제어:</strong> 한도 검사를 잠금 앞으로 옮겨 <span class="highlight">처리 한계 초당 40~50건 → 60~90건</span></li>
+          <li><strong>동시성 제어:</strong> 콕 사용량 한도 검사를 잠금 앞으로 옮겨 <span class="highlight">처리 한계 초당 40~50건 → 60~90건</span> 개선</li>
           <li><strong>무중단 배포:</strong> 이미지 digest 고정 롤링 교체로 <span class="highlight">행사 중 5번 배포</span></li>
           <li><strong>장애 대응:</strong> 첫날 웹 푸시 실패를 로그로 추적해 약 10시간 만에 수정, 회귀 테스트 추가</li>
+          <li><strong>운영 뒤 리팩토링:</strong> 폴링 API의 COUNT 쿼리 2개를 조회한 목록 계산으로 바꿔 <span class="highlight">요청당 SELECT 5개 → 3개</span></li>
         </ul>
         <a class="detail-btn" href="../projects/facecook.html" data-modal="facecook">자세히 보기 <i class="fa-solid fa-arrow-right"></i></a>
       </div>
@@ -151,7 +152,7 @@
     </div>
     <div class="modal-section">
       <h4>맡은 역할</h4>
-      <p>• <strong>팀장</strong>, 백엔드 API와 실시간 채팅(WebSocket, STOMP)<br>• AWS 인프라 구성과 배포 파이프라인(ALB, Auto Scaling, RDS, ElastiCache, GitHub Actions)<br>• k6 부하 테스트 설계, 행사 중 모니터링과 장애 대응</p>
+      <p>• <strong>팀장</strong>, 백엔드 API와 실시간 채팅(WebSocket, STOMP)<br>• AWS 인프라 구성과 배포 파이프라인(ALB, Auto Scaling, RDS, ElastiCache, GitHub Actions)<br>• k6 부하 테스트 설계, 행사 중 모니터링과 장애 대응<br>• 프론트엔드 화면 API 연동과 요청 최적화(프론트 PR 76개 중 49개)</p>
     </div>
     <div class="modal-section">
       <h4>아키텍처</h4>
@@ -182,6 +183,13 @@
         <div class="mini-adr-row"><span class="mini-adr-label">현상</span><p>첫날 푸시 발송 257건이 실패했지만, 콕과 채팅은 정상이라 겉으로 드러나지 않았습니다.</p></div>
         <div class="mini-adr-row"><span class="mini-adr-label">원인</span><p>AI로 만든 다른 변경에서 암호화 제공자 초기화 순서가 바뀌어 있었습니다. 변경 목적만 보고 리뷰해 그 줄을 놓쳤습니다.</p></div>
         <div class="mini-adr-row"><span class="mini-adr-label">해결</span><p>순서를 바로잡고 첫 발송을 재현하는 회귀 테스트를 더해 약 10시간 만에 배포했습니다. 이후 같은 오류 <span class="highlight">0건</span>이고, AI가 만든 변경은 diff 전체를 읽고 리뷰합니다.</p></div>
+      </div>
+      <div class="mini-adr">
+        <p class="mini-adr-title">운영 뒤 리팩토링 — 폴링 API의 COUNT 쿼리 2개 제거 (<a href="https://github.com/kohyunseok518/facecook-be/pull/1" target="_blank" rel="noopener">PR</a>, 2026.11)</p>
+        <div class="mini-adr-row"><span class="mini-adr-label">배경</span><p>콕 목록 API(<code>GET /api/cooks</code>)는 탭바 배지가 10초마다 부르고 여러 화면이 같은 응답을 나눠 씁니다. 그래서 응답 하나의 비용을 줄이는 것을 기준으로 잡았습니다.</p></div>
+        <div class="mini-adr-row"><span class="mini-adr-label">원인</span><p>이미 조회한 콕 목록이 있는데 오늘 사용량과 전체 사용량을 COUNT 쿼리 2개로 다시 셌습니다. 트랜잭션 안이어도 1차 캐시는 id 조회만 거르고, COUNT는 항상 DB에 갑니다.</p></div>
+        <div class="mini-adr-row"><span class="mini-adr-label">결정</span><p>사용량은 취소해도 줄지 않으므로 취소 전 전체 목록으로 반복문 한 번에 셉니다. 콕 보내기의 하루 한도 검사는 행 잠금 뒤 DB에서 세야 동시 요청을 막을 수 있어 그대로 뒀습니다.</p></div>
+        <div class="mini-adr-row"><span class="mini-adr-label">결과</span><p><span class="highlight">요청당 SELECT 5개 → 3개</span>, Gatling 요청 9,000건에서 DB SELECT 45,901 → 27,901. 응답 값은 전후가 같고, 테스트 456개가 통과했습니다.</p></div>
       </div>
     </div>
     <div class="modal-section">

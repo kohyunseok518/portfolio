@@ -139,6 +139,7 @@
     </div>
     <div class="modal-section">
       <h4>아키텍처</h4>
+      <a class="arch-fig" href="../img/facecook/architecture-aws.svg" target="_blank" rel="noopener"><img src="../img/facecook/architecture-aws.svg" alt="콕찔러보기 AWS 구성도. 참가자는 Vercel의 Next.js 화면을 받고, API와 WebSocket은 인터넷 게이트웨이와 ALB를 거쳐 퍼블릭 서브넷의 자동 확장 그룹 EC2 2~4대로 간다. EC2는 프라이빗 서브넷의 RDS MySQL과 ElastiCache Redis에 연결된다." loading="lazy"><span>눌러서 크게 보기</span></a>
       <ul class="dash-list">
         <li>서버 2대가 같은 일을 나눠 하고, 데이터 원본은 MySQL 한 곳, 서버 사이 실시간 전달은 Redis가 맡습니다. 행사 내내 2대로 충분했습니다.</li>
         <li>채팅은 Redis Pub/Sub로 모든 서버에 전달하고 메시지 원본은 MySQL에 둡니다. 놓친 메시지는 화면이 이력 API로 다시 채웁니다.</li>

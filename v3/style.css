@@ -221,3 +221,9 @@ body.modal-open { overflow: hidden; }
   .mini-adr { padding: 12px 14px; }
   .mini-adr-row { grid-template-columns: 1fr; gap: 2px; }
 }
+
+/* 팝업 구성도 */
+.arch-fig { display: block; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; text-decoration: none; }
+.arch-fig img { display: block; width: 100%; height: auto; }
+.arch-fig span { display: block; padding: 6px 10px; background: var(--bg); font-size: 0.8rem; color: var(--muted); text-align: right; }
+.arch-fig:hover span { color: var(--accent); }

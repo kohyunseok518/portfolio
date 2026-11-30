@@ -59,7 +59,6 @@
           <li><strong>실서비스 운영:</strong> 축제 3일 가입자 <span class="highlight">445명</span>, 매칭 463건, 채팅 6,156건</li>
           <li><strong>부하 병목 제거:</strong> 쿼리별 DB 시간을 재서 탐색 목록 10초 캐시, <span class="highlight">p95 0.98초 → 0.07초</span> (900명 부하 테스트)</li>
           <li><strong>동시성 제어:</strong> 콕 사용량 한도 검사를 잠금 앞으로 옮겨 <span class="highlight">처리 한계 초당 40~50건 → 60~90건</span> 개선</li>
-          <li><strong>무중단 배포:</strong> 이미지 digest 고정 롤링 교체로 <span class="highlight">행사 중 5번 배포</span></li>
           <li><strong>장애 대응:</strong> 첫날 웹 푸시 실패를 로그로 추적해 약 10시간 만에 수정, 회귀 테스트 추가</li>
           <li><strong>운영 뒤 리팩토링:</strong> 폴링 API의 COUNT 쿼리 2개를 조회한 목록 계산으로 바꿔 <span class="highlight">요청당 SELECT 5개 → 3개</span></li>
         </ul>

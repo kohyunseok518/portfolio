@@ -58,7 +58,7 @@
         <ul class="project-details">
           <li><strong>실서비스 운영:</strong> 축제 3일 가입자 <span class="highlight">445명</span>, 매칭 463건, 채팅 6,156건</li>
           <li><strong>부하 병목 제거:</strong> 쿼리별 DB 시간을 재서 탐색 목록 10초 캐시, <span class="highlight">p95 0.98초 → 0.07초</span> (900명 부하 테스트)</li>
-          <li><strong>동시성 제어:</strong> 콕 사용량 한도 검사를 잠금 앞으로 옮겨 <span class="highlight">처리 한계 초당 40~50건 → 60~90건</span> 개선</li>
+          <li><strong>동시성 제어:</strong> 행사 전체 콕 한도 검사를 잠금 앞으로 옮겨 <span class="highlight">처리 한계 초당 40~50건 → 60~90건</span></li>
           <li><strong>장애 대응:</strong> 첫날 웹 푸시 실패를 로그로 추적해 약 10시간 만에 수정, 회귀 테스트 추가</li>
           <li><strong>운영 뒤 리팩토링:</strong> 폴링 API의 COUNT 쿼리 2개를 조회한 목록 계산으로 바꿔 <span class="highlight">요청당 SELECT 5개 → 3개</span></li>
         </ul>
@@ -143,6 +143,7 @@
         <li>서버 2대가 같은 일을 나눠 하고, 데이터 원본은 MySQL 한 곳, 서버 사이 실시간 전달은 Redis가 맡습니다. 행사 내내 2대로 충분했습니다.</li>
         <li>채팅은 Redis Pub/Sub로 모든 서버에 전달하고 메시지 원본은 MySQL에 둡니다. 놓친 메시지는 화면이 이력 API로 다시 채웁니다.</li>
         <li>접속 중인 사용자는 Redis에 90초 임대로 기록해, 서버가 죽어도 기록이 저절로 사라지게 했습니다.</li>
+        <li>DB나 Redis가 잠깐 멈춰도 ALB가 서버를 모두 교체하지 않도록 헬스체크를 나누고, Redis 명령 대기를 1초로 제한했습니다.</li>
       </ul>
     </div>
     <div class="modal-section">

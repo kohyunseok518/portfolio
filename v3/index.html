@@ -58,7 +58,7 @@
           <li><strong>실서비스 운영:</strong> 축제 3일 가입자 <span class="highlight">445명</span>, 매칭 463건, 채팅 6,156건</li>
           <li><strong>부하 병목 제거:</strong> 쿼리별 DB 시간을 재서 탐색 목록 10초 캐시, <span class="highlight">p95 0.98초 → 0.07초</span> (900명 부하 테스트)</li>
           <li><strong>동시성 제어:</strong> 행사 전체 콕 한도 검사를 잠금 앞으로 옮겨 <span class="highlight">처리 한계 초당 40~50건 → 60~90건</span></li>
-          <li><strong>장애 대응:</strong> 첫날 웹 푸시 실패를 로그로 추적해 약 10시간 만에 수정, 회귀 테스트 추가</li>
+          <li><strong>장애 대응:</strong> 첫날 웹 푸시 실패를 로그로 추적해 운영 시간 종료 후 수정, 회귀 테스트 추가</li>
           <li><strong>운영 뒤 리팩토링:</strong> 폴링 API의 COUNT 쿼리 2개를 조회한 목록 계산으로 바꿔 <span class="highlight">요청당 SELECT 5개 → 3개</span></li>
         </ul>
         <a class="detail-btn" href="../projects/facecook.html" data-modal="facecook">자세히 보기 <i class="fa-solid fa-arrow-right"></i></a>
@@ -67,7 +67,7 @@
       <div class="project-card" id="firstfolio">
         <span class="project-date">2026.07 ~ 2026.08</span>
         <h3 class="project-title">FirstFolio — RAG 기반 금융교육 서비스</h3>
-        <p class="project-subtitle">KB IT's Your Life 7기 팀 프로젝트(5인) | AI 서버 전담, AWS 인프라와 배포</p>
+        <p class="project-subtitle">KB IT's Your Life 7기 팀 프로젝트(5인) | AI 서버 전담, 인프라</p>
         <div class="project-tags">
           <span>Python</span><span>FastAPI</span><span>OpenAI API</span><span>LangChain</span><span>BM25(Kiwi)</span><span>FAISS</span><span>MySQL</span><span>S3</span>
         </div>
@@ -193,7 +193,7 @@
 
   <template id="modal-firstfolio">
     <div class="modal-head">
-      <p class="modal-eyebrow">KB IT's Your Life 7기 팀 프로젝트 | AI 서버 전담, AWS 인프라와 배포</p>
+      <p class="modal-eyebrow">KB IT's Your Life 7기 팀 프로젝트 | AI 서버 전담, 인프라</p>
       <h3 id="modal-title">FirstFolio — 근거로만 퀴즈를 만드는 RAG 서버</h3>
       <p class="modal-period">2026.07 ~ 2026.08 | 팀 5인 (BE 2, FE 2, AI 1)</p>
     </div>
@@ -205,7 +205,7 @@
     <div class="modal-section">
       <h4>맡은 역할</h4>
       <p>• <strong>AI 서버 전담</strong>: 문서 청킹, 하이브리드 검색, 퀴즈 생성과 검증, 검색 품질 평가, Spring 연동 API</p>
-      <p>• <strong>AWS 인프라와 배포</strong>: VPC 등 AWS 자원 구성, 백엔드와 AI 서버 배포 파이프라인(GitHub Actions, ECR, SSM), 뉴스레터 메일 워커(Celery, SES)</p>
+      <p>• <strong>인프라</strong>: VPC 등 AWS 자원 구성, 백엔드와 AI 서버 배포 파이프라인(GitHub Actions, ECR, SSM), 뉴스레터 메일 워커(Celery, SES)</p>
     </div>
     <div class="modal-section">
       <h4>검색 설계</h4>

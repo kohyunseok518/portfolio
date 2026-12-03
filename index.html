@@ -153,7 +153,7 @@
         <div class="mini-adr-row"><span class="mini-adr-label">원인</span><p><code>performance_schema</code>로 쿼리별 누적 실행 시간을 재 보니, 요청자만 다를 뿐 결과가 같은 참가자 전원 조회 쿼리가 요청마다 실행되어 33%를 차지했습니다.</p></div>
         <div class="mini-adr-row"><span class="mini-adr-label">해결</span><p>전원 목록을 TTL 10초 로컬 캐시(Cache-Aside)에 두고, 이중 확인 잠금으로 캐시 스탬피드를 막았습니다. 프로필 변경 시에는 커밋 이후에 무효화하도록 했습니다.</p></div>
         <div class="mini-adr-row"><span class="mini-adr-label">결과</span><p>DB 사양 변경 없이 탐색 쿼리 호출이 99.5% 줄었고, <span class="highlight">p95는 0.98초에서 0.19초로</span>, DB CPU는 80.1%에서 70.4%로, 최대 서버 수는 4대에서 3대로 줄었습니다. 대신 프로필 변경이 최대 10초 늦게 반영되고, 서버 간에도 최대 10초 어긋날 수 있습니다.</p></div>
-        <p class="mini-adr-link">탐색 목록 캐시 도입 과정 → <a href="https://view45690.tistory.com/16" target="_blank" rel="noopener">https://view45690.tistory.com/16</a></p>
+        <p class="mini-adr-link"><i class="fa-solid fa-blog"></i><a href="https://view45690.tistory.com/16" target="_blank" rel="noopener">탐색 목록 캐시 도입 과정</a></p>
       </div>
       <div class="mini-adr">
         <p class="mini-adr-title">행사 전체 콕 한도 잠금에 모든 요청이 한 줄로 선 문제</p>

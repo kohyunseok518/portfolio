@@ -148,11 +148,12 @@
     <div class="modal-section">
       <h4>트러블슈팅</h4>
       <div class="mini-adr">
-        <p class="mini-adr-title">탐색 목록 하나가 DB 시간의 33% — 캐시와 명령 축소</p>
-        <div class="mini-adr-row"><span class="mini-adr-label">문제</span><p>참가자 900명과 채팅 450명 부하에서 응답 p95 0.98초, DB CPU 80%, 서버가 4대까지 늘었습니다.</p></div>
-        <div class="mini-adr-row"><span class="mini-adr-label">원인</span><p>측정하는 동안만 <code>performance_schema</code>를 켜서 재 보니, 참가자 전원을 읽는 탐색 목록이 DB 시간의 33%, 트랜잭션을 여닫는 명령이 약 25%였습니다.</p></div>
-        <div class="mini-adr-row"><span class="mini-adr-label">해결</span><p>탐색 목록을 서버 메모리에 10초 보관하고 만료되면 한 요청만 다시 읽게 했습니다. 읽기 전용 전환 명령을 보내지 않고 활동 시각 갱신을 메모리에서 먼저 걸러, 요청 1천 건당 DB 명령을 40% 줄였습니다.</p></div>
-        <div class="mini-adr-row"><span class="mini-adr-label">결과</span><p>DB 사양을 올리지 않고 <span class="highlight">p95 0.98초 → 0.07초, 서버 4대 → 2대</span>. 대가로 프로필 변경이 다른 사람 화면에 최대 10초 늦게 보입니다.</p></div>
+        <p class="mini-adr-title">탐색 목록 로컬 캐시 도입으로 p95 0.98초 → 0.19초</p>
+        <div class="mini-adr-row"><span class="mini-adr-label">문제</span><p>가상 사용자 900명(채팅 450명) 부하 테스트에서 커넥션 풀을 10개에서 20개로 늘려도 응답이 거의 나아지지 않았습니다. 자동 확장을 켠 뒤에도 서버가 4대까지 늘었고, DB CPU 80.1%, 응답 p95 0.98초였습니다.</p></div>
+        <div class="mini-adr-row"><span class="mini-adr-label">원인</span><p><code>performance_schema</code>로 쿼리별 누적 실행 시간을 재 보니, 요청자만 다를 뿐 결과가 같은 참가자 전원 조회 쿼리가 요청마다 실행되어 33%를 차지했습니다.</p></div>
+        <div class="mini-adr-row"><span class="mini-adr-label">해결</span><p>전원 목록을 TTL 10초 로컬 캐시(Cache-Aside)에 두고, 이중 확인 잠금으로 캐시 스탬피드를 막았습니다. 프로필 변경 시에는 커밋 이후에 무효화하도록 했습니다.</p></div>
+        <div class="mini-adr-row"><span class="mini-adr-label">결과</span><p>DB 사양 변경 없이 탐색 쿼리 호출이 99.5% 줄었고, <span class="highlight">p95는 0.98초에서 0.19초로</span>, DB CPU는 80.1%에서 70.4%로, 최대 서버 수는 4대에서 3대로 줄었습니다. 대신 프로필 변경이 최대 10초 늦게 반영되고, 서버 간에도 최대 10초 어긋날 수 있습니다.</p></div>
+        <p class="mini-adr-link">탐색 목록 캐시 도입 과정 → <a href="https://view45690.tistory.com/16" target="_blank" rel="noopener">https://view45690.tistory.com/16</a></p>
       </div>
       <div class="mini-adr">
         <p class="mini-adr-title">행사 전체 콕 한도 잠금에 모든 요청이 한 줄로 선 문제</p>

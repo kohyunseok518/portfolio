@@ -55,7 +55,7 @@
         <p class="repo-link"><i class="fa-brands fa-github"></i><a href="https://github.com/seoil-power-rangers">GitHub Organization</a></p>
         <ul class="project-details">
           <li><strong>실서비스 운영:</strong> 축제 3일 가입자 <span class="highlight">445명</span>, 매칭 463건, 채팅 6,156건</li>
-          <li><strong>부하 병목 제거:</strong> 쿼리별 DB 시간을 재서 탐색 목록 10초 캐시, <span class="highlight">p95 0.98초 → 0.07초</span> (900명 부하 테스트)</li>
+          <li><strong>부하 병목 제거:</strong> 쿼리별 DB 시간을 재서 탐색 목록 10초 캐시, <span class="highlight">p95 0.98초 → 0.19초</span> (900명 부하 테스트)</li>
           <li><strong>동시성 제어:</strong> 행사 전체 콕 한도 검사를 잠금 앞으로 옮겨 <span class="highlight">처리 한계 초당 40~50건 → 60~90건</span></li>
           <li><strong>장애 대응:</strong> 첫날 웹 푸시 실패를 로그로 추적해 운영 시간 종료 후 수정, 회귀 테스트 추가</li>
           <li><strong>운영 종료 후 리팩토링:</strong> 콕 목록 조회 API의 DB 조회를 5개에서 3개로 줄이고, 부하 테스트로 <span class="highlight">DB 조회 수 39% 감소</span> 확인</li>

@@ -128,7 +128,6 @@
     <div class="modal-section">
       <h4>프로젝트 소개</h4>
       <p>서로 콕을 보내면 매칭되어 채팅방이 열리는 대학 축제 소개팅 서비스입니다. 축제 3일 동안 실제로 운영해 <strong>가입자 445명, 매칭 463건, 채팅 메시지 6,156건, 요청 44만 건</strong>을 처리했습니다.</p>
-      <p>요구는 "3일 행사 중 멈추지 않을 것"이었고 인프라 비용은 지원받지 못했습니다. 그래서 개인 AWS 계정의 무료 범위 안에서 서버 2대를 가용 영역 두 곳에 나누고, 몰릴 때를 대비해 최대 4대까지 자동 확장을 두었습니다.</p>
     </div>
     <div class="modal-section">
       <h4>맡은 역할</h4>
@@ -137,11 +136,19 @@
     <div class="modal-section">
       <h4>아키텍처</h4>
       <a class="arch-fig" href="./img/facecook/architecture-aws.svg" target="_blank" rel="noopener"><img src="./img/facecook/architecture-aws.svg" alt="콕찔러보기 AWS 구성도. 참가자는 Vercel의 Next.js 화면을 받고, API와 WebSocket은 인터넷 게이트웨이와 ALB를 거쳐 퍼블릭 서브넷의 자동 확장 그룹 EC2 2~4대로 간다. EC2는 프라이빗 서브넷의 RDS MySQL과 ElastiCache Redis에 연결된다." loading="lazy"><span>눌러서 크게 보기</span></a>
+      <p class="arch-sub">요구사항과 제약</p>
       <ul class="dash-list">
-        <li>서버 2대가 같은 일을 나눠 하고, 데이터 원본은 MySQL 한 곳, 서버 사이 실시간 전달은 Redis가 맡습니다. 행사 내내 2대로 충분했습니다.</li>
-        <li>채팅은 Redis Pub/Sub로 모든 서버에 전달하고 메시지 원본은 MySQL에 둡니다. 놓친 메시지는 화면이 이력 API로 다시 채웁니다.</li>
-        <li>접속 중인 사용자는 Redis에 90초 임대로 기록해, 서버가 죽어도 기록이 저절로 사라지게 했습니다.</li>
-        <li>DB나 Redis가 잠깐 멈춰도 ALB가 서버를 모두 교체하지 않도록 헬스체크를 나누고, Redis 명령 대기를 1초로 제한했습니다.</li>
+        <li><strong>주최 측 요구</strong>: 최대 900명 접속, 3일 행사 중 서버나 DB 장애로 멈추지 않을 것</li>
+        <li><strong>제약</strong>: 인프라 비용 지원 없음(개인 AWS 계정 프리티어 사용)</li>
+      </ul>
+      <p class="arch-sub">설계 근거</p>
+      <ul class="dash-list">
+        <li><strong>수평 확장</strong>: 서버 2대를 서로 다른 가용 영역에 두어, 한 대에 장애가 생겨도 새 서버로 교체될 때까지 나머지 한 대로 서비스가 이어지게 했습니다. 최대 900명을 기준으로 설계하되 실제 부하는 더 낮을 수 있어, 평소에는 2대로 운영하고 부하가 몰리면 최대 4대까지 늘어나도록 Auto Scaling을 두었습니다.</li>
+        <li><strong>무상태 인증</strong>: 서버가 여러 대이므로 로그인 정보를 서버 세션에 저장하지 않고, userId와 만료 시각을 HMAC으로 서명한 토큰을 HttpOnly 쿠키에 담아 인증했습니다. 그래서 세션 저장소를 공유하지 않아도 어느 서버에서든 같은 키로 검증할 수 있습니다.</li>
+        <li><strong>Redis Pub/Sub</strong>: 대화 상대가 다른 서버에 연결돼 있어도 메시지가 전달되도록 서버 간 중계에 사용했습니다.</li>
+        <li><strong>원본은 MySQL</strong>: Pub/Sub는 메시지를 보관하지 않아, 저장 후 ACK를 보내고 <code>client_message_id</code> UNIQUE 제약으로 재전송 중복을 막았습니다.</li>
+        <li><strong>DB 단일 구성</strong>: 프리티어에서는 RDS Multi-AZ를 쓸 수 없어 DB는 단일 인스턴스로 운영했습니다. 대신 DB가 잠깐 멈춰도 서버 전체가 교체되지 않도록 ALB 헬스체크를 분리했습니다.</li>
+        <li><strong>비용 트레이드오프</strong>: 프리티어 안에서 운영하려고 NAT Gateway 없이 EC2를 Public Subnet에 두는 대신, 인바운드는 ALB에서 오는 요청만 허용했습니다.</li>
       </ul>
     </div>
     <div class="modal-section">

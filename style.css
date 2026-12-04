@@ -208,6 +208,7 @@ body.modal-open { overflow: hidden; }
 .dash-list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .dash-list li { position: relative; padding-left: 18px; font-size: 0.95rem; font-weight: 500; line-height: 1.7; }
 .dash-list li::before { content: "-"; position: absolute; left: 0; color: var(--accent); }
+.arch-sub { margin: 18px 0 8px !important; font-size: 0.95rem !important; font-weight: 700; color: var(--text-sub) !important; }
 .mini-adr { margin-bottom: 10px; padding: 14px 18px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
 .mini-adr-title { margin: 0 0 6px !important; font-size: 0.9rem !important; font-weight: 700; color: #555 !important; }
 .mini-adr-row { display: grid; grid-template-columns: 52px 1fr; gap: 10px; margin-top: 10px; }
